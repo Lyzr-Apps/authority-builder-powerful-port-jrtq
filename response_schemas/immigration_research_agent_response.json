@@ -1,0 +1,68 @@
+{
+  "agent_name": "Immigration Research Agent",
+  "agent_id": "6999622fa63b170a3b81711a",
+  "description": "Searches live web for latest IRCC updates, Express Entry draws, PNP changes, study permit news, and deadline information from official Canadian government sources",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "research_findings": [
+        {
+          "category": "string",
+          "title": "string",
+          "summary": "string",
+          "source_url": "string",
+          "date": "string",
+          "impact": "string",
+          "key_numbers": "string"
+        }
+      ],
+      "trending_myths": [
+        {
+          "myth_text": "string",
+          "reality": "string",
+          "source": "string"
+        }
+      ],
+      "upcoming_deadlines": [
+        {
+          "event": "string",
+          "date": "string",
+          "details": "string"
+        }
+      ],
+      "research_date": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "research_findings": [
+        {
+          "category": "Express Entry",
+          "title": "Latest Express Entry Draw",
+          "summary": "IRCC conducted a new all-programs draw",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship.html",
+          "date": "2026-02-20",
+          "impact": "CRS score dropped by 5 points",
+          "key_numbers": "CRS cutoff: 520, Invitations: 4,500"
+        }
+      ],
+      "trending_myths": [
+        {
+          "myth_text": "Express Entry is closed",
+          "reality": "Express Entry draws continue regularly",
+          "source": "IRCC official website"
+        }
+      ],
+      "upcoming_deadlines": [
+        {
+          "event": "PGWP application deadline",
+          "date": "2026-03-15",
+          "details": "Post-Graduation Work Permit applications must be submitted within 180 days"
+        }
+      ],
+      "research_date": "2026-02-21"
+    }
+  }
+}

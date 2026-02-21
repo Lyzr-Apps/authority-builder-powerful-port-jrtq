@@ -1,0 +1,42 @@
+{
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "User Query / Topic", "nodeCategory": "input"},
+      {"id": "manager_agent", "type": "Agent", "label": "Content Coordinator", "nodeCategory": "agent"},
+      {"id": "research_agent", "type": "Agent", "label": "Immigration Research Agent", "nodeCategory": "agent"},
+      {"id": "writer_agent", "type": "Agent", "label": "Content Writer Agent", "nodeCategory": "agent"},
+      {"id": "publisher_agent", "type": "Agent", "label": "Twitter Publisher Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Published Content", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "manager_agent"},
+      {"source": "manager_agent", "target": "research_agent"},
+      {"source": "manager_agent", "target": "writer_agent"},
+      {"source": "manager_agent", "target": "publisher_agent"},
+      {"source": "publisher_agent", "target": "output_node"}
+    ]
+  },
+  "agents": {
+    "manager_agent": {
+      "agent_id": "69996246a63b170a3b817125",
+      "name": "Content Coordinator",
+      "type": "manager",
+      "managed_agents": ["6999622fa63b170a3b81711a", "699962308cfc4d116987bcb9"]
+    },
+    "research_agent": {
+      "agent_id": "6999622fa63b170a3b81711a",
+      "name": "Immigration Research Agent",
+      "type": "sub-agent"
+    },
+    "writer_agent": {
+      "agent_id": "699962308cfc4d116987bcb9",
+      "name": "Content Writer Agent",
+      "type": "sub-agent"
+    },
+    "publisher_agent": {
+      "agent_id": "69996230a63b170a3b81711d",
+      "name": "Twitter Publisher Agent",
+      "type": "independent"
+    }
+  }
+}

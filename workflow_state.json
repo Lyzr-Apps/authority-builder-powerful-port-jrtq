@@ -1,0 +1,91 @@
+{
+  "app_name": "Social Media Authority Agent",
+  "company": "Draw Immigration Consulting",
+  "created_at": "2026-02-21",
+  "agents": [
+    {
+      "agent_id": "6999622fa63b170a3b81711a",
+      "name": "Immigration Research Agent",
+      "description": "Searches live web for latest IRCC updates, Express Entry draws, PNP changes, study permit news, and deadline information from official Canadian government sources",
+      "role": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [],
+      "managed_by": "69996246a63b170a3b817125",
+      "response_schema_file": "response_schemas/immigration_research_agent_response.json"
+    },
+    {
+      "agent_id": "699962308cfc4d116987bcb9",
+      "name": "Content Writer Agent",
+      "description": "Transforms research findings or user-provided input into compliant social media posts following strict tone, character limits, and compliance rules for Draw Immigration Consulting",
+      "role": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "tools": [],
+      "managed_by": "69996246a63b170a3b817125",
+      "response_schema_file": "response_schemas/content_writer_agent_response.json"
+    },
+    {
+      "agent_id": "69996230a63b170a3b81711d",
+      "name": "Twitter Publisher Agent",
+      "description": "Publishes user-approved content to X (Twitter) using the Twitter API; handles character validation and post confirmation",
+      "role": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [
+        {
+          "tool_name": "twitter",
+          "tool_source": "composio",
+          "actions": ["TWITTER_CREATION_OF_A_POST", "TWITTER_USER_LOOKUP_ME"]
+        }
+      ],
+      "managed_by": null,
+      "response_schema_file": "response_schemas/twitter_publisher_agent_response.json"
+    },
+    {
+      "agent_id": "69996246a63b170a3b817125",
+      "name": "Content Coordinator",
+      "description": "Coordinates research and content generation sub-agents; routes user input to research, then to writer; aggregates final draft posts for review",
+      "role": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "managed_agents": [
+        {
+          "agent_id": "6999622fa63b170a3b81711a",
+          "name": "Immigration Research Agent"
+        },
+        {
+          "agent_id": "699962308cfc4d116987bcb9",
+          "name": "Content Writer Agent"
+        }
+      ],
+      "response_schema_file": "response_schemas/content_coordinator_response.json"
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "User Query / Topic", "nodeCategory": "input"},
+      {"id": "manager_agent", "type": "Agent", "label": "Content Coordinator", "nodeCategory": "agent", "agent_id": "69996246a63b170a3b817125"},
+      {"id": "research_agent", "type": "Agent", "label": "Immigration Research Agent", "nodeCategory": "agent", "agent_id": "6999622fa63b170a3b81711a"},
+      {"id": "writer_agent", "type": "Agent", "label": "Content Writer Agent", "nodeCategory": "agent", "agent_id": "699962308cfc4d116987bcb9"},
+      {"id": "publisher_agent", "type": "Agent", "label": "Twitter Publisher Agent", "nodeCategory": "agent", "agent_id": "69996230a63b170a3b81711d"},
+      {"id": "output_node", "type": "Output", "label": "Published Content", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "manager_agent"},
+      {"source": "manager_agent", "target": "research_agent"},
+      {"source": "manager_agent", "target": "writer_agent"},
+      {"source": "manager_agent", "target": "publisher_agent"},
+      {"source": "publisher_agent", "target": "output_node"}
+    ]
+  }
+}

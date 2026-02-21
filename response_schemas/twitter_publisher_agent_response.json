@@ -1,0 +1,28 @@
+{
+  "agent_name": "Twitter Publisher Agent",
+  "agent_id": "69996230a63b170a3b81711d",
+  "description": "Publishes user-approved content to X (Twitter) using the Twitter API; handles character validation and post confirmation",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "publishing_status": "string",
+      "posted_content": "string",
+      "post_id": "string",
+      "post_url": "string",
+      "error_message": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "publishing_status": "success",
+      "posted_content": "NEW: IRCC Express Entry draw issued 4,500 ITAs with CRS cutoff of 520.",
+      "post_id": "1234567890",
+      "post_url": "https://x.com/DrawImmigration/status/1234567890",
+      "error_message": "",
+      "timestamp": "2026-02-21T10:30:00Z"
+    }
+  }
+}

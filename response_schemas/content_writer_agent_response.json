@@ -1,0 +1,42 @@
+{
+  "agent_name": "Content Writer Agent",
+  "agent_id": "699962308cfc4d116987bcb9",
+  "description": "Transforms research findings or user-provided input into compliant social media posts following strict tone, character limits, and compliance rules for Draw Immigration Consulting",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "posts": [
+        {
+          "post_text": "string",
+          "content_type": "string",
+          "character_count": "number",
+          "hashtags": ["string"],
+          "compliance_check": "boolean",
+          "source_reference": "string",
+          "thread_posts": ["string"]
+        }
+      ],
+      "generation_date": "string",
+      "compliance_summary": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "posts": [
+        {
+          "post_text": "NEW: IRCC Express Entry draw issued 4,500 ITAs with a CRS cutoff of 520. This is a 5-point drop from the previous draw. #ExpressEntry #CanadaImmigration",
+          "content_type": "ircc_update",
+          "character_count": 165,
+          "hashtags": ["#ExpressEntry", "#CanadaImmigration"],
+          "compliance_check": true,
+          "source_reference": "IRCC Official",
+          "thread_posts": []
+        }
+      ],
+      "generation_date": "2026-02-21",
+      "compliance_summary": "All posts passed compliance check"
+    }
+  }
+}

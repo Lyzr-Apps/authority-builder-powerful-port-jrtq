@@ -1,0 +1,60 @@
+{
+  "agent_name": "Content Coordinator",
+  "agent_id": "69996246a63b170a3b817125",
+  "description": "Coordinates research and content generation sub-agents; routes user input to research, then to writer; aggregates final draft posts for review",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "draft_posts": [
+        {
+          "post_text": "string",
+          "content_type": "string",
+          "character_count": "number",
+          "hashtags": [
+            "string"
+          ],
+          "compliance_check": "boolean",
+          "source_reference": "string",
+          "thread_posts": [
+            "string"
+          ]
+        }
+      ],
+      "research_summary": "string",
+      "sources_used": [
+        "string"
+      ],
+      "total_posts_generated": "number",
+      "compliance_status": "string",
+      "generation_mode": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "draft_posts": [
+        {
+          "post_text": "sample string",
+          "content_type": "sample string",
+          "character_count": 0,
+          "hashtags": [
+            "sample string"
+          ],
+          "compliance_check": false,
+          "source_reference": "sample string",
+          "thread_posts": [
+            "sample string"
+          ]
+        }
+      ],
+      "research_summary": "sample string",
+      "sources_used": [
+        "sample string"
+      ],
+      "total_posts_generated": 0,
+      "compliance_status": "sample string",
+      "generation_mode": "sample string"
+    }
+  }
+}
